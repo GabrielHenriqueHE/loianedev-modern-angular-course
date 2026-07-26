@@ -6,4 +6,17 @@ import { Component } from '@angular/core';
   templateUrl: './hello.html',
   styleUrl: './hello.scss',
 })
-export class Hello {}
+export class Hello {
+
+  protected readonly title: string = 'Welcome to Modern Angular';
+
+  protected isDisabled: boolean = true;
+
+  protected onClick(): void {
+    console.log("Button clicked");
+  }
+
+  protected toggle(): void {
+    this.isDisabled = !this.isDisabled;
+  }
+}
