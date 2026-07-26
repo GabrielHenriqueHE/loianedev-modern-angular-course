@@ -1,4 +1,4 @@
-import { Component, signal, WritableSignal } from '@angular/core';
+import { Component, computed, Signal, signal, WritableSignal } from '@angular/core';
 
 @Component({
   selector: 'app-hello',
@@ -19,17 +19,19 @@ export class Hello {
     this.isDisabled = !this.isDisabled;
   }
 
-  protected readonly counter: WritableSignal<number> = signal(0);
+  protected readonly count: WritableSignal<number> = signal(0);
+
+  protected readonly doubleCount: Signal<number> = computed(() => this.count() * 2);
 
   protected increaseCounter(): void {
-    this.counter.update(counter => counter + 1);
+    this.count.update((count) => count + 1);
   }
 
   protected decreaseCounter(): void {
-    this.counter.update(counter => counter - 1)
+    this.count.update((count) => count - 1);
   }
 
   protected resetCounter(): void {
-    this.counter.set(0)
+    this.count.set(0);
   }
 }

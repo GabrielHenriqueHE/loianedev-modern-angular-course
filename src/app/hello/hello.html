@@ -3,7 +3,8 @@
 <button [disabled]="isDisabled" (click)="onClick()">Click me!</button>
 <button (click)="toggle()">Toggle</button>
 
-<h1>Counter: {{ counter() }}</h1>
+<h1>Counter: {{ count() }}</h1>
+<h1>Double counter: {{ doubleCount() }}</h1>
 <button (click)="increaseCounter()">+</button>
 <button (click)="decreaseCounter()">-</button>
 <button (click)="resetCounter()">Reset</button>
