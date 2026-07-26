@@ -1,4 +1,4 @@
-import { Component, computed, Signal, signal, WritableSignal } from '@angular/core';
+import { Component, computed, effect, EffectRef, Signal, signal, WritableSignal } from '@angular/core';
 
 @Component({
   selector: 'app-hello',
@@ -24,14 +24,18 @@ export class Hello {
   protected readonly doubleCount: Signal<number> = computed(() => this.count() * 2);
 
   protected increaseCounter(): void {
-    this.count.update((count) => count + 1);
+    this.count.update((count): number => count + 1);
   }
 
   protected decreaseCounter(): void {
-    this.count.update((count) => count - 1);
+    this.count.update((count): number => count - 1);
   }
 
   protected resetCounter(): void {
     this.count.set(0);
   }
+
+  private readonly countLogger: EffectRef = effect((): void => {
+    console.log("Count changed: " + this.count());
+  });
 }
